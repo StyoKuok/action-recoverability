@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Action recoverability in stateful tool agents. Paired experiments on evidence timing, candidate coverage, and plan repair.">
+  <link rel="canonical" href="https://styokuok.github.io/action-recoverability/">
+  <meta property="og:title" content="Search, Probe, or Commit?">
+  <meta property="og:description" content="Evidence timing, candidate construction, and plan repair in stateful tool agents.">
+  <meta property="og:url" content="https://styokuok.github.io/action-recoverability/">
+  <meta property="og:image" content="https://styokuok.github.io/action-recoverability/assets/recoverability-method.png">
+  <title>Search, Probe, or Commit?</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="trace.js" defer></script>
+</head>
+<body>
+  <header class="nav frame">
+    <a class="wordmark" href="#top">Search, Probe, or Commit?</a>
+    <nav aria-label="Page sections"><a href="#abstract">Abstract</a><a href="#problem">Problem</a><a href="#method">Method</a><a href="#results">Experiments</a><a href="#models">Models</a><a href="#resources">Resources</a></nav>
+  </header>
+  <main id="top">
+    <section class="hero frame" aria-labelledby="paper-title">
+      <h1 id="paper-title">Search, Probe, or Commit?</h1>
+      <p class="subtitle">Evidence Timing and Candidate Construction in Stateful Tool Agents</p>
+      <p class="author"><a href="https://styokuok.github.io/main">Zhenghe Guo</a> <span aria-hidden="true">·</span> Zhejiang University</p>
+      <div class="links"><a href="#method">Explore the method <span aria-hidden="true">↓</span></a><a href="#matrix">View the experiment matrix <span aria-hidden="true">↓</span></a></div>
+    </section>
+
+    <section id="abstract" class="frame section overview" aria-labelledby="abstract-title">
+      <div>
+        <h2 id="abstract-title">Abstract</h2>
+        <p>By the time a tool reveals what an agent should do, its current plan may already exclude the correct action. We study <em>action recoverability</em>, the ability to reach a successful execution from the current plan using the operations and budget still available. Paired replays keep the starting state and final evidence fixed while changing when the agent sees that evidence and what it can subsequently revise. AppWorld, ToolSandbox, and a retail case isolate distinct failures in candidate retention, argument binding, and tool sequencing. A budgeted intervention controller tests whether those distinctions can guide operation choice. Fixed priorities remain stronger on the available development graphs.</p>
+      </div>
+      <aside class="highlights" aria-labelledby="highlights-title">
+        <h3 id="highlights-title">Highlights</h3>
+        <ul><li>Candidate retention can determine whether early evidence matters.</li><li>Open slots, new proposals, and sequence edits change different parts of a plan.</li><li>Native replay separates the presence of a successful action from the controller’s ability to find it.</li></ul>
+      </aside>
+    </section>
+
+    <section id="problem" class="trace-section" aria-labelledby="trace-title">
+      <div class="frame trace-layout">
+        <div class="trace-intro">
+          <h2 id="trace-title">When evidence arrives after a decision</h2>
+          <p>Tool evidence can identify a target, supply a missing argument, or reveal a required step. Whether the agent can act on that evidence depends on the options its current representation has preserved.</p>
+          <p>In this illustrative trace, two alarms share the label <em>Wake up</em>. The selector always sees their repeat schedule. Change when that schedule appears and which IDs survive.</p>
+          <form class="controls" id="trace-controls">
+            <fieldset><legend>Schedule revealed</legend><label><input type="radio" name="timing" value="early"> Before proposal</label><label><input type="radio" name="timing" value="late" checked> After proposal</label></fieldset>
+            <fieldset><legend>IDs retained</legend><label><input type="radio" name="width" value="1" checked> One</label><label><input type="radio" name="width" value="2"> Two</label></fieldset>
+          </form>
+        </div>
+        <div class="trace-card" aria-live="polite" aria-atomic="true">
+          <ol class="trace-steps">
+            <li><span class="step-label" id="first-label">Propose</span><p id="first-detail">The two matching alarms have the same label. With one slot, the proposal retains the weekend ID in this example.</p></li>
+            <li><span class="step-label" id="second-label">Probe</span><p id="second-detail">The read reveals the repeat days. The weekday ID is absent from the retained list.</p></li>
+            <li><span class="step-label">Select</span><p id="select-detail">The selector can reject the weekend alarm. A correct write requires recovering the weekday ID.</p></li>
+          </ol>
+          <p class="trace-outcome" id="trace-status">The retained list excludes the target.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="frame section" aria-labelledby="method-title">
+      <h2 id="method-title">Method</h2>
+      <p class="lead">Given a partial plan, the available evidence, and the remaining budget, can the agent reach an action that passes the task’s native evaluation?</p>
+      <figure class="architecture">
+        <a href="assets/recoverability-method.png"><img src="assets/recoverability-method.png" width="2560" height="1148" alt="During execution, visible state leads to feasible operations and a value-based decision to commit, abstain, or update the state. Offline, restored snapshots yield native replay scores used to fit continuation values."></a>
+        <figcaption>Execution loops through feasible interventions until commitment or abstention. The offline lane produces labels for fitting and evaluating the controller. <a href="assets/recoverability-method.drawio">Editable diagram ↗</a></figcaption>
+      </figure>
+      <div class="method-grid">
+        <div class="operations">
+          <h3>What can change before commitment?</h3>
+          <dl><div><dt>Probe</dt><dd>Acquire the observation needed to distinguish actions or resolve a parameter.</dd></div><div><dt>Widen</dt><dd>Recover a candidate by retaining more of a sampled list.</dd></div><div><dt>Bind</dt><dd>Fill a typed slot using evidence while keeping the tool sequence.</dd></div><div><dt>Re-propose or edit</dt><dd>Add a missing action or repair a tool sequence before committing.</dd></div></dl>
+        </div>
+        <figure class="teaser"><img src="assets/paper/figures/teaser.png" alt="Paired evidence timing and selection paths for two same-name alarms." decoding="async" loading="lazy" width="2275" height="766"><figcaption>The paired protocol matches final evidence and scores concrete executions with the native task rubric.</figcaption></figure>
+      </div>
+      <p class="method-note">The analysis separates reachable actions, candidates the proposer actually supplies, and the selector’s success when a correct action is available. A budgeted controller then uses the visible plan and remaining resources to choose an operation.</p>
+    </section>
+
+    <section id="results" class="results-section" aria-labelledby="results-title">
+      <div class="frame section">
+        <h2 id="results-title">Experiments</h2>
+        <p class="lead">The evaluation follows the decision process from controlled information and budget changes to native execution and intervention selection.</p>
+        <div class="coverage-map" aria-label="Scope of the completed evaluation">
+          <div><strong>Controlled models</strong><p>280 finite-state instances across nine budgets and 11 policies. A separate factorial covers 405 generator and evidence settings.</p></div>
+          <div><strong>Native benchmarks</strong><p>AppWorld panels cover 8 mechanism families and 12 predefined-strategy families. ToolSandbox and τ-bench isolate specific dependencies and evidence sources.</p></div>
+          <div><strong>Controller development</strong><p>Seven strategies at three intervention budgets on 27 cached starts, yielding 567 replay rows.</p></div>
+        </div>
+        <section class="models" id="models" aria-labelledby="models-title">
+          <h3 id="models-title">Models and agent setup</h3>
+          <p>Frozen language models propose plans or rank the available recipes. The harness exposes the assigned observation, a shared binder and selector turn proposals into executable actions, and the simulator grades the resulting task state. The learned component in the controller experiments is a continuation-value estimator.</p>
+          <dl class="model-runs">
+            <div><dt>AppWorld concrete proposals</dt><dd><strong>9 complete configurations.</strong> Codex CLI with GPT-5.6 Sol, GPT-6 Sol, GPT-6.1 Sol, and GPT-6.2 Sol. API routes with DeepSeek V4 Pro, DeepSeek V4 Flash, Kimi K3, Qwen Plus, and Qwen 3.5 Flash. An additional GLM-5.3 configuration returned an incomplete set of valid proposals.</dd></div>
+            <div><dt>AppWorld strategy ranking and ToolSandbox recipe pilot</dt><dd><strong>GPT-6.2 Sol, DeepSeek V4 Flash, Kimi K3, and Qwen 3.5 Flash.</strong> AppWorld uses predefined strategy identifiers. ToolSandbox compares two available recipes on the same six states.</dd></div>
+            <div><dt>Typed plans and open sequence generation</dt><dd><strong>GPT-6.2 Sol and Qwen 3.5 Flash</strong> propose typed alarm and schedule plans. <strong>Qwen 3.5 Flash</strong> supplies the second AppWorld proposals, the multi-slot playlist proposals, and ToolSandbox sequences composed from atomic tool signatures.</dd></div>
+            <div><dt>Controller and model-free controls</dt><dd>Controller development reuses 6 GPT-6.2 Sol starts, 9 Qwen 3.5 Flash starts, and 12 deterministic structural starts. Native rule contrasts and scripted τ-bench retail cases use no proposer model.</dd></div>
+          </dl>
+        </section>
+        <div class="matrix" id="matrix">
+          <table role="table">
+            <caption>Experiment matrix</caption>
+            <thead><tr><th scope="col">Experiment</th><th scope="col">Evaluation units</th><th scope="col">Comparison arms</th><th scope="col">Observed result or status</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Information and resource allocation</th><td>280 finite-state instances. A separate search experiment has 405 generator and evidence settings.</td><td>11 policies over nine hard budgets on the 280 instances. The factorial varies cue quality, generator yield and shared blind spots.</td><td>Exact enumeration isolates when observation changes candidate coverage.</td></tr>
+              <tr><th scope="row">Timing × retention</th><td>Six alarm and schedule variants under nine complete model configurations. Two additional Spotify families have six variants and 50 native scoring branches.</td><td>Early vs. late evidence at matched widths. A one-variant alarm control masks the schedule over 32 paired tie breaks.</td><td>Full retention closes the gap in all five mixed Spotify banks. The sixth bank contains no passing action.</td></tr>
+              <tr><th scope="row">Binding and new proposals</th><td>Three AppWorld families, three variants each. Two models on the six alarm and schedule variants, and one on the three playlist variants.</td><td>Concrete vs. typed plans, immediate vs. deferred binding, and a second proposal with or without the first draft.</td><td>Slots recover arguments when preserved. A second proposal can supply a missing candidate.</td></tr>
+              <tr><th scope="row">Tool sequence and capacity</th><td>Three AppWorld variants per import or delivery family. ToolSandbox adds three services × two initial states, with 90 scored condition rows.</td><td>Complete vs. omitted or misordered steps. In ToolSandbox, one vs. two proposals, width one vs. two, and rule, direct and abstain controls.</td><td>Required steps can determine success even when the remaining tool operations succeed.</td></tr>
+              <tr><th scope="row">Native mechanism audit</th><td>Eight AppWorld families × three official variants. Includes the two Spotify families above.</td><td>Family-specific positive, negative, and abstention controls from the same initial snapshots. <a href="#family-panel">View all eight families.</a></td><td>20 interpretable contrasts, one all-negative bank, and three variants with an interface failure.</td></tr>
+              <tr><th scope="row">Predefined strategies</th><td>12 AppWorld families × three variants × four models, giving 144 model–variant pairs.</td><td>Early vs. late evidence at matched budgets and widths. A direct binder supplies a rule baseline.</td><td>At the main matched setting, three models tie across evidence orders. A fourth differs on two variants.</td></tr>
+              <tr><th scope="row">Evidence source</th><td>Two τ-bench retail tasks, one source-conflict snapshot, 12 environment intervention rows and 16 scripted dialogue branches.</td><td>Profile address vs. target order address, with abstention and missing-confirmation controls.</td><td>Target-order binding passes the conflicting case. Profile binding fails it.</td></tr>
+              <tr><th scope="row">Intervention choice</th><td>Six AppWorld development families. 27 starts (15 model, 12 structural) × seven policies × three budgets = 567 replay rows.</td><td>Four fixed priorities, feasible random, shared value, and captured-graph hindsight.</td><td>Read-first leads shared value at two interventions. Slot-first leads at three.</td></tr>
+              <tr><th scope="row">Independent controller test</th><td>24 registered variants × two proposers × seven policies × three budgets = 1,008 planned comparisons.</td><td>Hold out the task family and proposer. Match the starting state, available actions, and budget.</td><td>Pending. The completed controller comparisons use development graphs.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption matrix-note">Families are original task templates. Variants share a template. A model–variant pair, a scored branch, and a replay row describe different units. Panels that reuse a task are shown separately.</p>
+        <details class="experiment-detail" id="family-panel" open>
+          <summary>AppWorld native mechanism panel · 8 families, 24 variants</summary>
+          <table class="family-table">
+            <thead><tr><th scope="col">Family</th><th scope="col">Variants</th><th scope="col">Native comparison</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Spotify release year</th><td>3</td><td>Evidence timing × retained width. Includes one all-negative bank.</td></tr>
+              <tr><th scope="row">Spotify offline duration</th><td>3</td><td>Evidence timing × retained width.</td></tr>
+              <tr><th scope="row">Gmail thread count</th><td>3</td><td>First page vs. full pagination vs. redundant read, with wrong-answer and abstain controls.</td></tr>
+              <tr><th scope="row">Amazon → SimpleNote expense log</th><td>3</td><td>Correct vs. perturbed amount and abstention. Frozen adapter encountered a format error.</td></tr>
+              <tr><th scope="row">SimpleNote workout duration</th><td>3</td><td>Requested time vs. wrong value and abstention.</td></tr>
+              <tr><th scope="row">Gmail date-filtered updates</th><td>3</td><td>Complete update vs. one omission and abstention.</td></tr>
+              <tr><th scope="row">SimpleNote habit log</th><td>3</td><td>Requested field vs. unchanged field and abstention.</td></tr>
+              <tr><th scope="row">Spotify → FileSystem → Gmail CSV</th><td>3</td><td>Full delivery vs. missing attachment and abstention.</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <details class="experiment-detail">
+          <summary>Paired results and execution examples</summary>
+          <div class="result-feature">
+            <div><h3>Candidate retention</h3><p>Early evidence can determine which action survives pruning. Full retention lets both orders use the same final evidence to select.</p></div>
+            <div class="table-wrap">
+              <table class="effect-table">
+                <caption>AppWorld · two Spotify families</caption>
+                <thead><tr><th scope="col">Retention</th><th scope="col">Early</th><th scope="col">Late</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">One candidate</th><td>160/160 <meter min="0" max="160" value="160" aria-label="Early evidence, one candidate"></meter></td><td>31/160 <meter min="0" max="160" value="31" aria-label="Late evidence, one candidate"></meter></td></tr>
+                  <tr><th scope="row">Full bank</th><td>160/160 <meter min="0" max="160" value="160" aria-label="Early evidence, full bank"></meter></td><td>160/160 <meter min="0" max="160" value="160" aria-label="Late evidence, full bank"></meter></td></tr>
+                </tbody>
+              </table>
+              <p class="caption">32 paired orderings per bank for five banks containing a successful action.</p>
+            </div>
+          </div>
+          <div class="result-feature">
+            <div><h3>Intervention budgets</h3><p>The same cached branches support the learned estimator, fixed strategies, and a hindsight reference.</p></div>
+            <div class="table-wrap">
+              <table>
+                <caption>Native completions out of 27 starts</caption>
+                <thead><tr><th scope="col">Policy</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Model first</th><td>11</td><td>14</td><td>24</td></tr>
+                  <tr><th scope="row">Slot first</th><td>12</td><td>12</td><td>27</td></tr>
+                  <tr><th scope="row">Read first</th><td>12</td><td>23</td><td>25</td></tr>
+                  <tr><th scope="row">Re-propose or edit first</th><td>12</td><td>23</td><td>25</td></tr>
+                  <tr><th scope="row">Random feasible</th><td>5</td><td>1</td><td>7</td></tr>
+                  <tr><th scope="row">Shared value</th><td>12</td><td>20</td><td>23</td></tr>
+                  <tr><th scope="row">Hindsight</th><td>14</td><td>23</td><td>27</td></tr>
+                </tbody>
+              </table>
+              <p class="caption">Budget columns count nonterminal interventions.</p>
+            </div>
+          </div>
+          <figure class="execution" aria-labelledby="execution-title">
+            <h3 id="execution-title">A successful tool call can leave the task incomplete</h3>
+            <div class="execution-row"><p>Build CSV → Create draft → <strong>Attach CSV</strong> → Send</p><strong>3/3 passed</strong></div>
+            <div class="execution-row"><p>Build CSV → Create draft → Send</p><strong>0/3 passed</strong></div>
+            <figcaption class="caption">AppWorld native evaluations from the same initial snapshot in each variant. Both branches successfully send the simulated email.</figcaption>
+          </figure>
+          <div class="case-grid">
+            <figure class="execution">
+              <h3>ToolSandbox · A prerequisite changes the plan</h3>
+              <div class="execution-row"><p>Low-battery mode on → Disable low-battery mode → Enable the service</p></div>
+              <div class="execution-row"><p>Low-battery mode off → Enable the service</p></div>
+              <figcaption>Three services in two states. A second proposal with the first draft withheld raises late completion from 3/6 to 6/6 when the candidates from both calls are retained.</figcaption>
+            </figure>
+            <figure class="execution">
+              <h3>τ-bench · Bind from the target record</h3>
+              <div class="execution-row"><p>Read profile address → Bind update</p><strong>Failed</strong></div>
+              <div class="execution-row"><p>Read target order address → Bind update</p><strong>Passed</strong></div>
+              <figcaption>One scripted source-conflict case. The order stays fixed while the profile address changes.</figcaption>
+            </figure>
+          </div>
+        </details>
+        <details class="experiment-detail">
+          <summary>Additional controls and sensitivity analyses</summary>
+          <dl class="supplement">
+            <div><dt>Retrieval and pruning</dt><dd>AppWorld compares query-targeted retrieval with matched rows and calls, then removes or hides observations to distinguish abstention from incomplete execution.</dd></div>
+            <div><dt>Calibration and lookahead</dt><dd>Finite-state tests vary cue drift, audit frequency, probe prices, and dispatch budgets. Exact scoring tracks coverage, risk, and planning cost.</dd></div>
+            <div><dt>ToolSandbox transfer and recency</dt><dd>Frozen-policy transfer, candidate invariance, state prerequisites, contact identity, and exact time bounds check how policies and native rubrics respond to a controlled change.</dd></div>
+          </dl>
+        </details>
+      </div>
+    </section>
+
+    <section id="resources" class="frame section resources" aria-labelledby="resources-title">
+      <h2 id="resources-title">Resources</h2>
+      <div class="resource-links"><a href="assets/recoverability-method.drawio">Editable method diagram ↗</a><a href="assets/recoverability-method.png">Method diagram PNG ↗</a><a href="#matrix">Experiment matrix ↑</a></div>
+    </section>
+  </main>
+</body>
+</html>
