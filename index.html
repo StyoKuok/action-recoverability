@@ -16,7 +16,7 @@
 <body>
   <header class="nav frame">
     <a class="wordmark" href="#top">Search, Probe, or Commit?</a>
-    <nav aria-label="Page sections"><a href="#abstract">Abstract</a><a href="#problem">Problem</a><a href="#method">Method</a><a href="#results">Results</a><a href="#experiments-title">Experiments</a><a href="#scope">Scope</a></nav>
+    <nav aria-label="Page sections"><a href="#abstract">Abstract</a><a href="#problem">Problem</a><a href="#method">Method</a><a href="#model-results">Model results</a><a href="#experiments-title">Experiments</a><a href="#scope">Scope</a></nav>
   </header>
   <main id="top">
     <section class="hero frame" aria-labelledby="paper-title">
@@ -116,6 +116,54 @@
             <div><dt>A missing dependency</dt><dd>In the CSV delivery contrast, both branches send the email. The route with an attachment passes 3/3 native evaluations; the route without it passes 0/3.</dd></div>
           </dl>
         </section>
+        <section class="result-block" id="model-results" aria-labelledby="model-results-title">
+          <h3 id="model-results-title">Native completion by model and benchmark</h3>
+          <p class="method-note">Each comparison pairs the same task variants or starting states. The timing table uses one proposal call and one retained candidate per arm. Changes are in percentage points (pp).</p>
+          <div class="model-score-table" role="region" aria-label="Model and benchmark completion" tabindex="0">
+            <table>
+              <caption>Earlier evidence at matched proposal cost</caption>
+              <thead><tr><th scope="col">Benchmark and task set</th><th scope="col">Model</th><th scope="col">Late evidence</th><th scope="col">Early evidence</th><th scope="col">Change</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">AppWorld · 12-family strategy menu</th><td>GPT-6.2 Sol</td><td>19/36</td><td>19/36</td><td>0 pp</td></tr>
+                <tr><th scope="row">AppWorld · 12-family strategy menu</th><td>DeepSeek V4 Flash</td><td>16/36</td><td>18/36</td><td>+5.6 pp</td></tr>
+                <tr><th scope="row">AppWorld · 12-family strategy menu</th><td>Kimi K3</td><td>19/36</td><td>19/36</td><td>0 pp</td></tr>
+                <tr><th scope="row">AppWorld · 12-family strategy menu</th><td>Qwen 3.5 Flash</td><td>19/36</td><td>19/36</td><td>0 pp</td></tr>
+              </tbody>
+              <tbody>
+                <tr><th scope="row">AppWorld · concrete alarm identifier</th><td>Eight complete configurations</td><td>2/3 each</td><td>3/3 each</td><td>+33.3 pp</td></tr>
+                <tr><th scope="row">AppWorld · concrete alarm identifier</th><td>GPT-6 Sol</td><td>0/3</td><td>3/3</td><td>+100 pp</td></tr>
+                <tr><th scope="row">AppWorld · concrete rescheduling</th><td>All nine complete configurations</td><td>0/3 each</td><td>3/3 each</td><td>+100 pp</td></tr>
+              </tbody>
+              <tbody>
+                <tr><th scope="row">ToolSandbox · two-recipe pilot</th><td>GPT-6.2 Sol</td><td>3/6</td><td>6/6</td><td>+50.0 pp</td></tr>
+                <tr><th scope="row">ToolSandbox · two-recipe pilot</th><td>DeepSeek V4 Flash</td><td>3/6</td><td>6/6</td><td>+50.0 pp</td></tr>
+                <tr><th scope="row">ToolSandbox · two-recipe pilot</th><td>Kimi K3</td><td>3/6</td><td>6/6</td><td>+50.0 pp</td></tr>
+                <tr><th scope="row">ToolSandbox · two-recipe pilot</th><td>Qwen 3.5 Flash</td><td>3/6</td><td>5/6</td><td>+33.3 pp</td></tr>
+                <tr><th scope="row">ToolSandbox · open sequence</th><td>Qwen 3.5 Flash</td><td>3/6</td><td>6/6</td><td>+50.0 pp</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption matrix-note">The eight tied AppWorld configurations are GPT-5.6 Sol, GPT-6.1 Sol, GPT-6.2 Sol, DeepSeek V4 Pro, DeepSeek V4 Flash, Kimi K3, Qwen Plus, and Qwen 3.5 Flash. The direct binder completes 19/36 in the 12-family menu with zero model calls.</p>
+          <p class="caption matrix-note">ToolSandbox comparisons share six states across three services with the same prerequisite. The recipe pilot ranks supplied plans. The open-sequence arm constructs plans from atomic signatures. A known-precondition rule completes 6/6 with one read per state and zero model calls. The τ-bench source-conflict check uses scripted policies and scores the target-order update as a pass and the profile-based update as a failure at equal read and write counts.</p>
+          <div class="model-score-table" role="region" aria-label="Model outcomes by repair treatment" tabindex="0">
+            <table>
+              <caption>When evidence arrives after the first proposal</caption>
+              <thead><tr><th scope="col">Benchmark and task set</th><th scope="col">Model</th><th scope="col">Intervention</th><th scope="col">Baseline → intervention</th><th scope="col">Change</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">AppWorld · alarm identifier</th><td>Eight complete configurations</td><td>Keep two instead of one</td><td>2/3 → 3/3 each</td><td>+33.3 pp</td></tr>
+                <tr><th scope="row">AppWorld · alarm identifier</th><td>GPT-6 Sol</td><td>Keep two instead of one</td><td>0/3 → 1/3</td><td>+33.3 pp</td></tr>
+                <tr><th scope="row">AppWorld · rescheduling</th><td>All nine complete configurations</td><td>Keep two instead of one</td><td>0/3 → 0/3 each</td><td>0 pp</td></tr>
+                <tr><th scope="row">AppWorld · alarm identifier</th><td>GPT-6.2 Sol</td><td>Defer typed binding</td><td>0/3 → 3/3</td><td>+100 pp</td></tr>
+                <tr><th scope="row">AppWorld · alarm identifier</th><td>Qwen 3.5 Flash</td><td>Defer typed binding</td><td>2/3 → 3/3</td><td>+33.3 pp</td></tr>
+                <tr><th scope="row">AppWorld · rescheduling</th><td>GPT-6.2 Sol</td><td>Defer typed binding</td><td>0/3 → 3/3</td><td>+100 pp</td></tr>
+                <tr><th scope="row">AppWorld · rescheduling</th><td>Qwen 3.5 Flash</td><td>Defer typed binding</td><td>0/3 → 0/3</td><td>0 pp</td></tr>
+                <tr><th scope="row">AppWorld · rescheduling</th><td>Qwen 3.5 Flash</td><td>Request a second proposal</td><td>0/3 → 3/3</td><td>+100 pp</td></tr>
+                <tr><th scope="row">ToolSandbox · open sequence</th><td>Qwen 3.5 Flash</td><td>Request a second proposal with an empty draft</td><td>3/6 → 6/6</td><td>+50.0 pp</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption matrix-note">Widening reuses the first response. Re-proposal costs one additional generation call and retains candidates from both calls. The <a href="#models">model setup</a> lists the nine complete configurations. These are task-level mechanism contrasts on the named panels.</p>
+        </section>
         <section class="result-block" id="controller-replay" aria-labelledby="controller-title">
           <h3 id="controller-title">Recovery paths and policy choices under budget</h3>
           <figure class="teaser controller-results">
@@ -126,6 +174,19 @@
             <div><h4>Two interventions</h4><p>Shared value and read-first complete the same 31/42 starts and each use 42 model calls. Shared value abstains at the four starts where read-first commits incorrectly.</p></div>
             <div><h4>Three interventions</h4><p>Slot-first completes 39/42 with 18 model calls and one incorrect commit. Shared value completes 32/42 with 42 calls and zero incorrect commits. Hindsight reaches 40/42.</p></div>
           </div>
+          <div class="model-score-table" role="region" aria-label="Controller outcomes by proposer" tabindex="0">
+            <table>
+              <caption>AppWorld controller replay by proposer</caption>
+              <thead><tr><th scope="col">Proposer</th><th scope="col">Budget</th><th scope="col">Fixed policy completion</th><th scope="col">Shared value completion</th><th scope="col">Change</th><th scope="col">Incorrect commits, fixed → shared</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">GPT-6.2 Sol</th><td>2 interventions</td><td>17/21 (read-first)</td><td>17/21</td><td>0 pp</td><td>0 → 0</td></tr>
+                <tr><th scope="row">Qwen 3.5 Flash</th><td>2 interventions</td><td>14/21 (read-first)</td><td>14/21</td><td>0 pp</td><td>4 → 0</td></tr>
+                <tr><th scope="row">GPT-6.2 Sol</th><td>3 interventions</td><td>20/21 (slot-first)</td><td>17/21</td><td>−14.3 pp</td><td>0 → 0</td></tr>
+                <tr><th scope="row">Qwen 3.5 Flash</th><td>3 interventions</td><td>19/21 (slot-first)</td><td>15/21</td><td>−19.0 pp</td><td>1 → 0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption matrix-note">Each proposer covers the same 21 variants. At two interventions, both policies use 21 calls per proposer. At three, slot-first uses 9 and shared value uses 21 per proposer.</p>
           <p class="caption method-note">At three interventions, both policies make 178 tool reads and attempt 135 native writes. Shared value uses 85 nonterminal operations and slot-first uses 109. The completion difference for shared value minus slot-first is −16.7 percentage points (95% interval from resampling seven families [−42.9, 2.4]).</p>
           <p class="caption method-note">Separately removing the probe, the slot construction and binding route, or step editing eliminates every captured success path for 39, 8, and 1 starts, respectively. These counts use the common selector and captured proposal draws.</p>
         </section>

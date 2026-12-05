@@ -80,6 +80,10 @@ dt { font-weight: 700; }
 .policy-findings { gap: .65rem 1.25rem; margin-top: .85rem; }
 .policy-findings > div { border-top: 1px solid var(--line); padding-top: .38rem; }
 .policy-findings p { font-size: 1.09rem; margin-top: .18rem; }
+.model-score-table { margin-top: .85rem; overflow-x: auto; }
+.model-score-table th, .model-score-table td { font-size: 1.04rem; vertical-align: top; }
+.model-score-table th:first-child, .model-score-table td:nth-child(2) { white-space: normal; }
+.model-score-table tbody + tbody { border-top: 2px solid var(--line); }
 .scope-section { background: var(--surface); border-block: 1px solid var(--line); }
 figcaption { margin-top: .45rem; }
 .method-note { margin-top: 1rem; max-width: 48rem; }
