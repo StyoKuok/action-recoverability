@@ -126,8 +126,6 @@ td { white-space: nowrap; }
 .supplement { max-width: 51rem; margin-top: .45rem; }
 .supplement > div { border-top: 1px solid var(--line); padding: .45rem 0; }
 strong { color: var(--ink); }
-.resources h2 { font-size: 2rem; }
-.resource-links { display: flex; gap: .4rem 1.2rem; flex-wrap: wrap; margin: .55rem 0 .85rem; }
 summary { cursor: pointer; color: var(--accent); width: fit-content; }
 
 @media (max-width: 46rem) {
