@@ -24,7 +24,7 @@ a:hover { color: #5270a3; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 a, button, label, summary { -webkit-tap-highlight-color: #d9e1f3; }
 button, input { font: inherit; }
-h1, h2, h3, p, figure, dl, dd { margin: 0; }
+h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
 p, dd { color: var(--text); }
 h1, h2, h3 { line-height: 1.06; }
 h2 { font-size: clamp(2.05rem, 4.3vw, 3.3rem); font-weight: 600; letter-spacing: -.035em; }
@@ -71,8 +71,16 @@ legend { margin-bottom: .2rem; padding: 0; font-weight: 700; font-size: 1.05rem;
 .operations dl > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: .48rem; border-top: 1px solid var(--line); padding: .27rem 0 .36rem; }
 dt { font-weight: 700; }
 .teaser img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
-.controller-results { margin: 1.6rem 0; }
-.controller-results h3 { margin-bottom: .55rem; }
+.controller-results { margin: .7rem 0; }
+.diagnostics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem 1.25rem; margin-top: .8rem; }
+.diagnostics > div { border-top: 1px solid var(--line); padding-top: .4rem; }
+.diagnostics dd { margin-top: .2rem; font-size: 1.09rem; }
+.diagnostics dd a { display: inline-block; }
+.result-block { margin-top: 1.6rem; }
+.policy-findings { gap: .65rem 1.25rem; margin-top: .85rem; }
+.policy-findings > div { border-top: 1px solid var(--line); padding-top: .38rem; }
+.policy-findings p { font-size: 1.09rem; margin-top: .18rem; }
+.scope-section { background: var(--surface); border-block: 1px solid var(--line); }
 figcaption { margin-top: .45rem; }
 .method-note { margin-top: 1rem; max-width: 48rem; }
 .results-section { background: var(--surface); border-block: 1px solid var(--line); }
@@ -121,7 +129,7 @@ summary { cursor: pointer; color: var(--accent); width: fit-content; }
 @media (max-width: 46rem) {
   .frame { width: calc(100% - 2.15rem); }
   .overview, .trace-layout, .method-grid, .result-feature, .case-grid { grid-template-columns: 1fr; }
-  .coverage-map { grid-template-columns: 1fr; gap: .5rem; }
+  .coverage-map, .diagnostics { grid-template-columns: 1fr; gap: .5rem; }
   .model-runs { grid-template-columns: 1fr; }
   .matrix th, .matrix td { padding: .35rem .27rem; font-size: .98rem; line-height: 1.2; }
 }
