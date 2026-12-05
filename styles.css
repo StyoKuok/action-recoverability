@@ -71,6 +71,8 @@ legend { margin-bottom: .2rem; padding: 0; font-weight: 700; font-size: 1.05rem;
 .operations dl > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: .48rem; border-top: 1px solid var(--line); padding: .27rem 0 .36rem; }
 dt { font-weight: 700; }
 .teaser img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.controller-results { margin: 1.6rem 0; }
+.controller-results h3 { margin-bottom: .55rem; }
 figcaption { margin-top: .45rem; }
 .method-note { margin-top: 1rem; max-width: 48rem; }
 .results-section { background: var(--surface); border-block: 1px solid var(--line); }

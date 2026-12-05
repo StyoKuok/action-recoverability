@@ -29,7 +29,7 @@
     <section id="abstract" class="frame section overview" aria-labelledby="abstract-title">
       <div>
         <h2 id="abstract-title">Abstract</h2>
-        <p>By the time a tool reveals what an agent should do, its current plan may already exclude the correct action. We study <em>action recoverability</em>, the ability to reach a successful execution from the current plan using the operations and budget still available. Paired replays keep the starting state and final evidence fixed while changing when the agent sees that evidence and what it can subsequently revise. AppWorld, ToolSandbox, and a retail case isolate distinct failures in candidate retention, argument binding, and tool sequencing. A budgeted intervention controller tests whether those distinctions can guide operation choice. Fixed priorities remain stronger on the available development graphs.</p>
+        <p>By the time a tool reveals what an agent should do, its current plan may already exclude the correct action. We study <em>action recoverability</em>, the ability to reach a successful execution from a partial plan with the operations and budget still available. Paired replays keep the starting state and final evidence fixed while varying when the evidence arrives and what the agent can change. AppWorld, ToolSandbox, and a τ-bench retail case isolate failures in candidate retention, argument binding, and tool sequencing. A controller replay shows how these available routes translate into trade-offs between task completion, incorrect commits, and model calls.</p>
       </div>
       <aside class="highlights" aria-labelledby="highlights-title">
         <h3 id="highlights-title">Highlights</h3>
@@ -83,7 +83,7 @@
         <div class="coverage-map" aria-label="Scope of the completed evaluation">
           <div><strong>Controlled models</strong><p>280 finite-state instances across nine budgets and 11 policies. A separate factorial covers 405 generator and evidence settings.</p></div>
           <div><strong>Native benchmarks</strong><p>AppWorld panels cover 8 mechanism families and 12 predefined-strategy families. ToolSandbox and τ-bench isolate specific dependencies and evidence sources.</p></div>
-          <div><strong>Controller development</strong><p>Seven strategies at three intervention budgets on 27 cached starts, yielding 567 replay rows.</p></div>
+          <div><strong>Controller replay</strong><p>Seven strategies at three budgets. Development covers 27 starts and 567 rows. Cross-family replay covers 42 starts and 882 rows.</p></div>
         </div>
         <section class="models" id="models" aria-labelledby="models-title">
           <h3 id="models-title">Models and agent setup</h3>
@@ -92,7 +92,7 @@
             <div><dt>AppWorld concrete proposals</dt><dd><strong>9 complete configurations.</strong> Codex CLI with GPT-5.6 Sol, GPT-6 Sol, GPT-6.1 Sol, and GPT-6.2 Sol. API routes with DeepSeek V4 Pro, DeepSeek V4 Flash, Kimi K3, Qwen Plus, and Qwen 3.5 Flash. An additional GLM-5.3 configuration returned an incomplete set of valid proposals.</dd></div>
             <div><dt>AppWorld strategy ranking and ToolSandbox recipe pilot</dt><dd><strong>GPT-6.2 Sol, DeepSeek V4 Flash, Kimi K3, and Qwen 3.5 Flash.</strong> AppWorld uses predefined strategy identifiers. ToolSandbox compares two available recipes on the same six states.</dd></div>
             <div><dt>Typed plans and open sequence generation</dt><dd><strong>GPT-6.2 Sol and Qwen 3.5 Flash</strong> propose typed alarm and schedule plans. <strong>Qwen 3.5 Flash</strong> supplies the second AppWorld proposals, the multi-slot playlist proposals, and ToolSandbox sequences composed from atomic tool signatures.</dd></div>
-            <div><dt>Controller and model-free controls</dt><dd>Controller development reuses 6 GPT-6.2 Sol starts, 9 Qwen 3.5 Flash starts, and 12 deterministic structural starts. Native rule contrasts and scripted τ-bench retail cases use no proposer model.</dd></div>
+            <div><dt>Controller and model-free controls</dt><dd>Development uses 6 GPT-6.2 Sol starts, 9 Qwen 3.5 Flash starts, and 12 deterministic structural starts. The cross-family replay uses both proposers on each runnable variant. Native rule contrasts and scripted τ-bench retail cases use no proposer model.</dd></div>
           </dl>
         </section>
         <div class="matrix" id="matrix">
@@ -108,11 +108,16 @@
               <tr><th scope="row">Predefined strategies</th><td>12 AppWorld families × three variants × four models, giving 144 model–variant pairs.</td><td>Early vs. late evidence at matched budgets and widths. A direct binder supplies a rule baseline.</td><td>At the main matched setting, three models tie across evidence orders. A fourth differs on two variants.</td></tr>
               <tr><th scope="row">Evidence source</th><td>Two τ-bench retail tasks, one source-conflict snapshot, 12 environment intervention rows and 16 scripted dialogue branches.</td><td>Profile address vs. target order address, with abstention and missing-confirmation controls.</td><td>Target-order binding passes the conflicting case. Profile binding fails it.</td></tr>
               <tr><th scope="row">Intervention choice</th><td>Six AppWorld development families. 27 starts (15 model, 12 structural) × seven policies × three budgets = 567 replay rows.</td><td>Four fixed priorities, feasible random, shared value, and captured-graph hindsight.</td><td>Read-first leads shared value at two interventions. Slot-first leads at three.</td></tr>
-              <tr><th scope="row">Independent controller test</th><td>24 registered variants × two proposers × seven policies × three budgets = 1,008 planned comparisons.</td><td>Hold out the task family and proposer. Match the starting state, available actions, and budget.</td><td>Pending. The completed controller comparisons use development graphs.</td></tr>
+              <tr><th scope="row">Cross-family controller replay</th><td>21 runnable variants in seven families × two proposers × seven policies × three budgets = 882 replay rows. The frozen expense adapter blocks 126 of 1,008 registered rows.</td><td>Same starting state, captured actions, and budget. Exclude the evaluated family and proposer from fitting. Families were exposed during mechanism and adapter development.</td><td>At two interventions, shared value and read-first complete 31/42; shared value makes 0 incorrect commits and read-first makes 4. At three, slot-first completes 39/42 with 18 calls, and shared value completes 32/42 with 42 calls.</td></tr>
             </tbody>
           </table>
         </div>
         <p class="caption matrix-note">Families are original task templates. Variants share a template. A model–variant pair, a scored branch, and a replay row describe different units. Panels that reuse a task are shown separately.</p>
+        <figure class="teaser controller-results" id="controller-replay">
+          <h3>Intervention selection under matched budgets</h3>
+          <a href="assets/paper/figures/controller_transfer.png"><img src="assets/paper/figures/controller_transfer.png" alt="Two interventions: shared value and read-first both complete 31 of 42, with zero and four incorrect commits, respectively. Three interventions: slot-first completes 39 with 18 model calls, and shared value completes 32 with 42 calls." loading="lazy" decoding="async" width="2520" height="900"></a>
+          <figcaption class="caption">Outcomes across the same 42 AppWorld starts. Hindsight uses the native grades of captured paths. The replay measures policy transfer within AppWorld; blind-family and external-environment transfer remain open.</figcaption>
+        </figure>
         <details class="experiment-detail" id="family-panel" open>
           <summary>AppWorld native mechanism panel · 8 families, 24 variants</summary>
           <table class="family-table">
