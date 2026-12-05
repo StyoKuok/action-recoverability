@@ -21,7 +21,7 @@
   <main id="top">
     <section class="hero frame" aria-labelledby="paper-title">
       <h1 id="paper-title">Search, Probe, or Commit?</h1>
-      <p class="subtitle">Evidence Timing and Candidate Construction in Stateful Tool Agents</p>
+      <p class="subtitle">Action Recoverability in Stateful Tool Agents</p>
       <p class="author"><a href="https://styokuok.github.io/main">Zhenghe Guo</a> <span aria-hidden="true">·</span> Zhejiang University</p>
       <div class="links"><a href="#method">Explore the method <span aria-hidden="true">↓</span></a><a href="#results">See the findings <span aria-hidden="true">↓</span></a></div>
     </section>
@@ -144,7 +144,7 @@
             </table>
           </div>
           <p class="caption matrix-note">The eight tied AppWorld configurations are GPT-5.6 Sol, GPT-6.1 Sol, GPT-6.2 Sol, DeepSeek V4 Pro, DeepSeek V4 Flash, Kimi K3, Qwen Plus, and Qwen 3.5 Flash. The direct binder completes 19/36 in the 12-family menu with zero model calls.</p>
-          <p class="caption matrix-note">ToolSandbox comparisons share six states across three services with the same prerequisite. The recipe pilot ranks supplied plans. The open-sequence arm constructs plans from atomic signatures. A known-precondition rule completes 6/6 with one read per state and zero model calls. The τ-bench source-conflict check uses scripted policies and scores the target-order update as a pass and the profile-based update as a failure at equal read and write counts.</p>
+          <p class="caption matrix-note">ToolSandbox comparisons share six states across three services with the same prerequisite. The recipe pilot ranks supplied plans. The open-sequence arm constructs plans from atomic signatures. A known-precondition rule completes 6/6 with one read per state and zero model calls. The τ²-bench source-conflict check uses scripted policies and scores the target-order update as a pass and the profile-based update as a failure at equal read and write counts.</p>
           <div class="model-score-table" role="region" aria-label="Model outcomes by repair treatment" tabindex="0">
             <table>
               <caption>When evidence arrives after the first proposal</caption>
@@ -198,7 +198,7 @@
         <p class="lead">Controlled models reveal the mechanism, paired native executions test whether it matters, and matched policy replay measures how often the controller uses it.</p>
         <div class="coverage-map" aria-label="Scope of the completed evaluation">
           <div><strong>Controlled models</strong><p>280 finite-state instances across nine budgets and 11 policies. A separate factorial covers 405 generator and evidence settings.</p></div>
-          <div><strong>Native benchmarks</strong><p>AppWorld panels cover 8 mechanism families and 12 predefined-strategy families. ToolSandbox and τ-bench isolate specific dependencies and evidence sources.</p></div>
+          <div><strong>Native benchmarks</strong><p>AppWorld panels cover 8 mechanism families and 12 predefined-strategy families. ToolSandbox and τ²-bench isolate specific dependencies and evidence sources.</p></div>
           <div><strong>Controller replay</strong><p>Seven strategies at three budgets. Development covers 27 starts and 567 rows. Cross-family replay covers 42 starts and 882 rows.</p></div>
         </div>
         <section class="models" id="models" aria-labelledby="models-title">
@@ -208,7 +208,7 @@
             <div><dt>AppWorld concrete proposals</dt><dd><strong>9 complete configurations.</strong> Codex CLI with GPT-5.6 Sol, GPT-6 Sol, GPT-6.1 Sol, and GPT-6.2 Sol. API routes with DeepSeek V4 Pro, DeepSeek V4 Flash, Kimi K3, Qwen Plus, and Qwen 3.5 Flash. An additional GLM-5.3 configuration returned an incomplete set of valid proposals.</dd></div>
             <div><dt>AppWorld strategy ranking and ToolSandbox recipe pilot</dt><dd><strong>GPT-6.2 Sol, DeepSeek V4 Flash, Kimi K3, and Qwen 3.5 Flash.</strong> AppWorld uses predefined strategy identifiers. ToolSandbox compares two available recipes on the same six states.</dd></div>
             <div><dt>Typed plans and open sequence generation</dt><dd><strong>GPT-6.2 Sol and Qwen 3.5 Flash</strong> propose typed alarm and schedule plans. <strong>Qwen 3.5 Flash</strong> supplies the second AppWorld proposals, the multi-slot playlist proposals, and ToolSandbox sequences composed from atomic tool signatures.</dd></div>
-            <div><dt>Controller and model-free controls</dt><dd>Development uses 6 GPT-6.2 Sol starts, 9 Qwen 3.5 Flash starts, and 12 deterministic structural starts. The cross-family replay uses both proposers on each runnable variant. Native rule contrasts and scripted τ-bench retail cases use no proposer model.</dd></div>
+            <div><dt>Controller and model-free controls</dt><dd>Development uses 6 GPT-6.2 Sol starts, 9 Qwen 3.5 Flash starts, and 12 deterministic structural starts. The cross-family replay uses both proposers on each runnable variant. Native rule contrasts and scripted τ²-bench retail cases use no proposer model.</dd></div>
           </dl>
         </section>
         <div class="matrix" id="matrix">
@@ -222,9 +222,9 @@
               <tr><th scope="row">Tool sequence and capacity</th><td>Three AppWorld variants per import or delivery family. ToolSandbox adds three services × two initial states, with 90 scored condition rows.</td><td>Complete vs. omitted or misordered steps. In ToolSandbox, one vs. two proposals, width one vs. two, and rule, direct and abstain controls.</td><td>Required steps can determine success even when the remaining tool operations succeed.</td></tr>
               <tr><th scope="row">Native mechanism audit</th><td>Eight AppWorld families × three official variants. Includes the two Spotify families above.</td><td>Family-specific positive, negative, and abstention controls from the same initial snapshots. <a href="#family-panel">View all eight families.</a></td><td>20 interpretable contrasts, one all-negative bank, and three variants with an interface failure.</td></tr>
               <tr><th scope="row">Predefined strategies</th><td>12 AppWorld families × three variants × four models, giving 144 model–variant pairs.</td><td>Early vs. late evidence at matched budgets and widths. A direct binder supplies a rule baseline.</td><td>At the main matched setting, three models tie across evidence orders. A fourth differs on two variants.</td></tr>
-              <tr><th scope="row">Evidence source</th><td>Two τ-bench retail tasks, one source-conflict snapshot, 12 environment intervention rows and 16 scripted dialogue branches.</td><td>Profile address vs. target order address, with abstention and missing-confirmation controls.</td><td>Target-order binding passes the conflicting case. Profile binding fails it.</td></tr>
-              <tr><th scope="row">Intervention choice</th><td>Six AppWorld development families. 27 starts (15 model, 12 structural) × seven policies × three budgets = 567 replay rows.</td><td>Four fixed priorities, feasible random, shared value, and captured-graph hindsight.</td><td>Read-first leads shared value at two interventions. Slot-first leads at three.</td></tr>
-              <tr><th scope="row">Cross-family controller replay</th><td>21 runnable variants in seven families × two proposers × seven policies × three budgets = 882 replay rows. The frozen expense adapter blocks 126 of 1,008 registered rows.</td><td>Same starting state, captured actions, and budget. Exclude the evaluated family and proposer from fitting. Families were exposed during mechanism and adapter development.</td><td>At two interventions, shared value and read-first complete 31/42; shared value makes 0 incorrect commits and read-first makes 4. At three, slot-first completes 39/42 with 18 calls, and shared value completes 32/42 with 42 calls.</td></tr>
+              <tr><th scope="row">Evidence source</th><td>Two τ²-bench retail tasks, one source-conflict snapshot, 12 environment intervention rows and 16 scripted dialogue branches.</td><td>Profile address vs. target order address, with abstention and missing-confirmation controls.</td><td>Target-order binding passes the conflicting case. Profile binding fails it.</td></tr>
+              <tr><th scope="row">Intervention choice</th><td>Six AppWorld development families. The 27 starts reuse all 15 model starts from the representation-choice study and add 12 structural starts. Seven policies × three budgets yield 567 replay rows.</td><td>Four fixed priorities, feasible random, shared value, and captured-graph hindsight.</td><td>In the 15-start study, slot-first completes 15/15 and shared value 11/15 with two local operations and a model call available. In the 27-start replay, slot-first completes 27/27 and shared value 23/27 at three interventions.</td></tr>
+              <tr><th scope="row">Cross-family controller replay</th><td>All 882 runnable comparisons are complete across 21 variants, seven families, two proposers, seven policies, and three budgets. The frozen expense adapter blocks 126 of the 1,008 registered comparisons.</td><td>Same starting state, captured actions, and budget. Fitting excludes the evaluated family and proposer. These families were available during mechanism and adapter development.</td><td>At two interventions, shared value and read-first complete 31/42. Incorrect commits fall from 4 to 0. At three, slot-first completes 39/42 with 18 calls, compared with 32/42 and 42 calls for shared value.</td></tr>
             </tbody>
           </table>
         </div>
@@ -280,7 +280,7 @@
               <figcaption>Three services in two states. A second proposal with the first draft withheld raises late completion from 3/6 to 6/6 when the candidates from both calls are retained.</figcaption>
             </figure>
             <figure class="execution">
-              <h3>τ-bench · Bind from the target record</h3>
+              <h3>τ²-bench · Bind from the target record</h3>
               <div class="execution-row"><p>Read profile address → Bind update</p><strong>Failed</strong></div>
               <div class="execution-row"><p>Read target order address → Bind update</p><strong>Passed</strong></div>
               <figcaption>One scripted source-conflict case. The order stays fixed while the profile address changes.</figcaption>
@@ -305,12 +305,13 @@
           <div><dt>Evidence retrieval</dt><dd>Retrieval recoverability asks whether an omitted observation can be found. Our experiments ask what the plan can do once the relevant observation is available. <a href="https://aclanthology.org/2026.realm-1.47/">Agentic retrieval evaluation</a></dd></div>
           <div><dt>Tool failure recovery</dt><dd>ToolMisuseBench tests recovery from designated tool faults. We study actions before commitment, including cases where each attempted call succeeds and the task still fails. <a href="https://aclanthology.org/2026.realm-1.28/">ToolMisuseBench</a></dd></div>
         </dl>
-        <p class="method-note">The AppWorld controller replay excludes each evaluation family and proposer from value fitting. Those families were available during mechanism and adapter development. ToolSandbox and τ-bench supply external mechanism checks. Controller performance on blind families and across environments remains open.</p>
+        <p class="method-note">The AppWorld controller replay excludes each evaluation family and proposer from value fitting. Those families were available during mechanism and adapter development. ToolSandbox and τ²-bench supply external mechanism checks.</p>
       </div>
     </section>
 
     <section id="resources" class="frame section resources" aria-labelledby="resources-title">
       <h2 id="resources-title">Resources</h2>
+      <p class="method-note"><cite>Action Recoverability in Stateful Tool Agents: Paired Studies of Evidence Timing, Candidate Retention, and Plan Repair</cite></p>
       <div class="resource-links"><a href="assets/recoverability-method.drawio">Editable method diagram ↗</a><a href="assets/recoverability-method.png">Method diagram PNG ↗</a><a href="#matrix">Experiment matrix ↑</a></div>
     </section>
   </main>
